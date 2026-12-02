@@ -2,6 +2,14 @@ import ProjectEl from './project-element';
 import HomepageProjectEl from './homepage-project-element'
 
 const projects = {
+  "Wormhole": {
+    "date": "12/2/26",
+    "desc": "Wormhole is a hosted web proxy. An embedder adds a React iframe, and a visitor opens an http or https page through Wormhole's origin. v1 rewrites HTML and CSS. Script source is left unchanged. The demo is not an open proxy.",
+    "type": "Proxy",
+    "status": "active",
+    "imgUrl": undefined,
+    "prjUrl": "https://wormhole.internetbowser.com"
+  },
   "ChipIn": {
     "date": "10/22/25",
     "desc": "ChipIn is my free online \"gambling\" platform where users can play games of chance using virtual currency. It will feature various mini-games and a leaderboard system.",
