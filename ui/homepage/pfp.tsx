@@ -1,23 +1,22 @@
-import goofySkull from '@/public/goofyskull.png'
-import Image from 'next/image'
+import Image from "next/image";
 
-export default function Pfp({ size = "1em" }) {
-    return (
-        <div
-      className="rounded-full overflow-hidden border-[3px] margin-2 bg-white border-red-600 border-solid flex items-center justify-center"
+export default function Pfp({ size = "1em" }: { size?: string }) {
+  return (
+    <div
+      className="rounded-full overflow-hidden border-[1.5px] bg-white border-red-600 border-solid flex items-center justify-center shrink-0"
       style={{
         width: size,
         height: size,
       }}
     >
       <Image
-        src={goofySkull} // Replace with your image path
-        alt="Profile Picture"
-        
-        className="object-contain"
-        width={1000} // Large default size for resolution
-        height={1000}
+        src="/goofyskull-nobg.png"
+        alt="InternetBowser"
+        width={40}
+        height={40}
+        className="w-[88%] h-[88%] object-contain"
+        priority
       />
     </div>
-    )
+  );
 }

@@ -1,104 +1,111 @@
-import { JetBrains_Mono } from "next/font/google";
-import { Project } from "@/src/lib/types";
 import Image from "next/image";
-import {
-  CheckCircleIcon,
-  MinusCircleIcon,
-  XCircleIcon,
-} from "@heroicons/react/24/solid";
+import { Project } from "@/src/lib/types";
 
-export const jetbrains_400weight = JetBrains_Mono({
-  weight: "400",
-  subsets: ["latin"],
-});
+function getHost(url?: string) {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url;
+  }
+}
 
-const jetbrains_800weight = JetBrains_Mono({
-  weight: "800",
-  subsets: ["latin"],
-});
+function getMonogram(name: string) {
+  const parts = name.replace(/[^a-zA-Z0-9 ]+/g, " ").trim().split(/\s+/);
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+}
 
-const jetbrains_600weight = JetBrains_Mono({
-  weight: "600",
-  subsets: ["latin"],
-});
+function StatusLed({ status }: { status: string }) {
+  if (status === "active") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-green-400 whitespace-nowrap">
+        <span
+          className="hud-status-dot bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.8)]"
+          aria-hidden="true"
+        />
+        [ACTIVE]
+      </span>
+    );
+  }
+  if (status === "dev") {
+    return (
+      <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-yellow-400 whitespace-nowrap">
+        <span
+          className="hud-status-dot bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.75)]"
+          aria-hidden="true"
+        />
+        [DEV]
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-red-400 whitespace-nowrap">
+      <span
+        className="hud-status-dot bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.75)]"
+        aria-hidden="true"
+      />
+      [TERM]
+    </span>
+  );
+}
 
 export default function ProjectEl(props: Project) {
-  const name = props.name || "Convoes";
-  const desc = props.desc || "Finalized version indicator position";
-  const date = props.date || "12/4/24";
+  const name = props.name || "Project";
+  const desc = props.desc || "";
+  const date = props.date || "";
   const prjType = props.prjType || "site";
-  const imgUrl = props.imgUrl;
+  const imgUrl = typeof props.imgUrl === "string" ? props.imgUrl : undefined;
   const prjStatus = props.prjStatus || "active";
   const prjUrl = props.prjUrl;
+  const host = getHost(prjUrl);
 
   return (
-    <>
-      <div className="w-[40vw] bg-black justify-self-center overflow-x-auto self-center border-2 p-5 rounded-2xl flex flex-col justify-center content-center border-red-600 border-solid m-2">
-        <div className="flex flex-col justify-center">
-          <div className="flex flex-row justify-between">
-            <div className="flex">
-              <div className="h-[35px] w-[35px]">
-                {prjStatus === "active" ? (
-                  <CheckCircleIcon
-                    color="#17a61a"
-                    className="pr-2"
-                    width={35}
-                  />
-                ) : prjStatus === "dev" ? (
-                  <MinusCircleIcon
-                    color="#d4c71c"
-                    className="pr-2"
-                    width={35}
-                  />
-                ) : (
-                  <XCircleIcon color="#ed2626" className="pr-2" width={35} />
-                )}
-              </div>
-
-              <div className="flex content-center flex-row">
-                <h1
-                  className={"text-2xl" + " " + jetbrains_800weight.className}
+    <article className="border border-blue-500/40 bg-[#02060e]/85 hover:border-blue-400/75 transition-colors rounded-[3px] p-4 flex flex-col gap-2.5 min-w-0">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          {imgUrl ? (
+            <div className="w-9 h-9 rounded-[3px] bg-white p-1 border border-white/15 shrink-0 flex items-center justify-center overflow-hidden">
+              <Image
+                alt={`${name} logo`}
+                src={imgUrl}
+                width={36}
+                height={36}
+                className="w-full h-full object-contain"
+              />
+            </div>
+          ) : (
+            <div className="w-9 h-9 rounded-[3px] bg-slate-900/90 border border-blue-500/45 text-blue-400 text-xs font-extrabold shrink-0 flex items-center justify-center">
+              {getMonogram(name)}
+            </div>
+          )}
+          <div className="min-w-0">
+            <h2 className="text-sm font-extrabold text-blue-400 truncate">
+              {prjUrl ? (
+                <a
+                  className="underline underline-offset-4 hover:text-blue-300 transition-colors"
+                  href={prjUrl}
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                  {prjUrl ? (
-                    <a className="underline" href={prjUrl}>
-                      {name} ({prjType}){" " + "- " + date}
-                    </a>
-                  ) : (
-                    <span>
-                      {name} ({prjType}) {" " + "- " + date}
-                    </span>
-                  )}
-                </h1>
-              </div>
-            </div>
-          </div>
-          <br />
-          <hr className="opacity-50" />
-          <div>
-            <br />
-            <div className="flex justify-between">
-              <p
-                className={
-                  "text-lg xl:max-w-[80%]" + " " + jetbrains_400weight.className
-                }
-              >
-                {desc}
-              </p>
-              <div className="flex w-[100px] justify-center flex-row flex-wrap-reverse content-center">
-                {typeof imgUrl === "string" && (
-                  <Image
-                    alt=""
-                    width={100}
-                    className="h-[100px] invisible xl:visible"
-                    height={100}
-                    src={imgUrl || "e"}
-                  ></Image>
-                )}
-              </div>
-            </div>
+                  {name}
+                </a>
+              ) : (
+                <span>{name}</span>
+              )}
+            </h2>
+            <p className="text-[10px] text-slate-400 truncate">
+              {prjType.toUpperCase()} · {date}
+              {host ? ` · ${host}` : ""}
+            </p>
           </div>
         </div>
+        <StatusLed status={prjStatus} />
       </div>
-    </>
+
+      <p className="text-xs text-slate-300 leading-relaxed">{desc}</p>
+    </article>
   );
 }

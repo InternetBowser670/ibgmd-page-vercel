@@ -1,23 +1,29 @@
-import { JetBrains_Mono } from "next/font/google";
+import Link from "next/link";
 import React from "react";
-
-const jetbrains_400weight = JetBrains_Mono({
-  weight: "400",
-  subsets: ["latin"],
-});
 
 export default function VersionName() {
   return (
-    <>
-      <h1
-        className={
-          "text-md truncate relative bottom-8 m-3 p-3 text-ellipsis text-white" +
-          " " +
-          jetbrains_400weight.className
-        }
-      >
-        Made by InternetBowser - site version: 1.14.0, Compiled 6/13/25
-      </h1>
-    </>
+    <footer className="border-t border-blue-500/25 pt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+      <span>Made by InternetBowser · Houston, TX</span>
+      <div className="flex items-center gap-4">
+        <a
+          href="https://github.com/InternetBowser670"
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-blue-400 transition-colors"
+        >
+          GitHub
+        </a>
+        <Link href="/projects" className="hover:text-blue-400 transition-colors">
+          Projects
+        </Link>
+        <Link
+          href="/changelog"
+          className="hover:text-blue-400 transition-colors"
+        >
+          Changelog
+        </Link>
+      </div>
+    </footer>
   );
 }

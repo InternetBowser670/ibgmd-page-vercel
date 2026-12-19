@@ -287,29 +287,26 @@ export function LatestChangeElement() {
   
 
 export default function ChangelogElements() {
-  return(
-    <>
-      <div className='p-2'>
-        {Object.keys(versions).map((key) => {
-          const vername = key as keyof typeof versions;
-          const changes = versions[vername].changes;
-          const date = versions[vername].date;
-          const changeType = versions[vername].type;
+  return (
+    <div className="flex flex-col gap-2.5">
+      {Object.keys(versions).map((key) => {
+        const vername = key as keyof typeof versions;
+        const changes = versions[vername].changes;
+        const date = versions[vername].date;
+        const changeType = versions[vername].type;
 
-          return (
-            <ChangelogEl
-              key={vername}
-              vername={vername}
-              date={date}
-              changes={changes}
-              changeType={changeType}
-            />
-          );
-        })}
-      </div>
-    </>
-   
-    );
+        return (
+          <ChangelogEl
+            key={vername}
+            vername={vername}
+            date={date}
+            changes={changes}
+            changeType={changeType}
+          />
+        );
+      })}
+    </div>
+  );
 }
 
 

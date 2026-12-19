@@ -1,44 +1,15 @@
-import { JetBrains_Mono } from "next/font/google";
 import ChangelogElements from "@/ui/changelog/changelog-elements";
 
-const jetbrains_400weight = JetBrains_Mono({
-    weight: "400",
-    subsets: ["latin"],
-});
-
-const jetbrains_800weight = JetBrains_Mono({
-    weight: "800",
-    subsets: ["latin"],
-});
-
 export default function Page() {
-    return (
-        <>
-            <main>
-                <br />
-                <br />
-                <div className="flex flex-col content-center justify-center">
-                    <div className="flex justify-center items-center">
-                        <div>
-                            <h1
-                                className={
-                                    "text-3xl" + " " + jetbrains_800weight.className
-                                }
-                            >
-                                Changelog
-                            </h1>
-                            <br />
-                            <p className={"" + " " + jetbrains_400weight.className}>
-                                See updates to this website
-                            </p>
-                        </div>
-                    </div>
-                    <br />
-                    <ChangelogElements />
-                    <br />
-                    <br />
-                </div>
-            </main>
-        </>
-    );
+  return (
+    <section className="hud-panel hud-panel-blue p-4 sm:p-5 flex flex-col gap-3">
+      <div className="hud-sec-head mb-0">
+        <span>// GIT LOG --ONELINE</span>
+        <span className="text-slate-400 font-semibold">
+          Updates to internetbowser.com
+        </span>
+      </div>
+      <ChangelogElements />
+    </section>
+  );
 }
